@@ -143,7 +143,7 @@ const started = new Set();
 function start(el) {
   if (started.has(el.id)) return;
   started.add(el.id);
-  import(`./demos/${demos[el.id]}.js`).then((m) => m.default(el)).catch((err) => {
+  import(`./demos/${demos[el.id]}.js`).then((m) => { m.default(el); realign(); }).catch((err) => {
     const note = document.createElement('p');
     note.className = 'instrument__note';
     note.textContent = 'This instrument failed to load. Reload the page to try again.';
@@ -159,5 +159,15 @@ function checkInstruments() {
 }
 
 requestAnimationFrame(checkInstruments); // after first layout, not forcing one during script
-addEventListener('hashchange', checkInstruments);
+
+// Instruments above an anchor grow when they render and push the target down.
+// Until the visitor scrolls on their own, keep the anchor in place.
+let anchorHeld = !!location.hash;
+function realign() {
+  const t = anchorHeld && document.getElementById(location.hash.slice(1));
+  if (t) t.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+addEventListener('hashchange', () => { anchorHeld = true; checkInstruments(); });
+['wheel', 'touchstart', 'pointerdown'].forEach((t) => addEventListener(t, () => { anchorHeld = false; }, { passive: true }));
+addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.metaKey && e.key !== 'Enter') anchorHeld = false; });
 

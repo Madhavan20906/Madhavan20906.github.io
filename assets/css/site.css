@@ -164,7 +164,7 @@ input[type="range"] { width: 100%; accent-color: var(--stamp); min-height: 32px;
 .gate__twin { border-top: 1px dashed var(--rule); padding-top: 8px; font-size: .9375rem; color: var(--ink-2); }
 
 /* ---------- case benches ---------- */
-.bench { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; border-top: 3px solid var(--ink); padding-block: clamp(32px, 4vw, 48px) clamp(80px, 10vw, 140px); scroll-margin-top: 64px; }
+.bench { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; border-top: 3px solid var(--ink); padding-block: clamp(32px, 4vw, 48px) clamp(80px, 10vw, 140px); }
 .bench > * { grid-column: 1 / -1; min-width: 0; }
 .bench__head { display: grid; gap: 14px; }
 .bench__meta { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; color: var(--ink-2); font-size: 1rem; }
@@ -186,9 +186,6 @@ input[type="range"] { width: 100%; accent-color: var(--stamp); min-height: 32px;
   .bench--flip .bench__text { grid-column: 8 / -1; grid-row: 2; }
   .bench--flip .bench__lab { grid-column: 1 / 8; grid-row: 2; }
 }
-
-/* skip layout and paint for sections far below the fold until they approach (first-load cost on phones) */
-.bench, #experience, #skills, #recognition, #contact { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
 
 /* receipts: measured results, printed */
 .receipt {
