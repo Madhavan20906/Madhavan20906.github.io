@@ -115,7 +115,17 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
 .btn--solid { background: var(--ink); color: var(--paper); }
 .btn--solid:hover { background: var(--stamp); border-color: var(--stamp); }
 .btn__note { font-weight: 400; font-size: var(--t-sm); opacity: .8; }
+/* narrow phones: keep both actions on one line so the receipt reaches the first screen */
+@media (max-width: 419px) { .btn { padding-inline: 14px; } .btn__note { display: none; } }
 
+@media (max-width: 959px) {
+  .hero { row-gap: 24px; }
+  .hero__text { display: contents; }
+  .hero__thesis { grid-column: 1 / -1; order: 1; }
+  .hero__actions { grid-column: 1 / -1; order: 2; margin-top: 0; }
+  .hero__slip { order: 3; margin-top: 8px; }
+  .hero__meta { grid-column: 1 / -1; order: 4; margin-top: 8px; }
+}
 @media (min-width: 960px) {
   .hero__text { grid-column: 1 / 8; }
   .hero__slip { grid-column: 8 / -1; }
@@ -178,6 +188,8 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
 .case__story { display: grid; gap: 28px; }
 .case__story dt { font-weight: 700; font-stretch: 85%; font-size: 1.25rem; margin-bottom: 6px; }
 .case__story dd { color: var(--ink); max-width: 34em; }
+/* the closing line of a case, set as a pull quote so not every case ends on the same three columns */
+.case__pull { font-size: var(--t-lead); line-height: 1.2; font-weight: 600; font-stretch: 80%; max-width: 24em; border-left: 4px solid var(--stamp); padding-left: 20px; }
 .case__foot { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 20px; }
 .case__stack { color: var(--ink-2); font-size: 1rem; }
 .case__links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; }
@@ -186,11 +198,13 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
 @media (min-width: 960px) {
   .case__head { grid-column: 1 / 10; }
   .case__story { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .case__story--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .case--sm .case__media { grid-column: 1 / 9; }
   .case--sm .case__receipt { grid-column: 9 / -1; align-self: end; margin-bottom: -24px; }
 
   .case--tandem .tandem__results { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start; }
+  .case--tandem .case__receipt { justify-self: end; }
 
   .case--aimlp .flow { grid-column: 1 / 9; }
   .case--aimlp .case__receipt { grid-column: 9 / -1; align-self: start; }
@@ -203,6 +217,7 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
   .case--aqua .case__head { grid-column: 1 / 9; }
   .case--aqua .case__receipt { grid-column: 1 / 6; grid-row: span 2; align-self: start; max-width: none; font-size: .875rem; }
   .case--aqua .case__story { grid-column: 7 / -1; grid-template-columns: 1fr; }
+  .case--aqua .case__pull { grid-column: 7 / -1; }
 }
 
 /* tandem results */
@@ -212,11 +227,6 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
 .results thead th { font-size: 1rem; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
 .results tbody th { font-weight: 500; }
 .results td { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-weight: 700; font-stretch: 70%; line-height: 1; }
-.findings { display: grid; gap: 20px; margin-top: 24px; }
-.findings li { border-left: 3px solid var(--ink); padding-left: 16px; max-width: 32em; }
-.findings b { display: block; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); font-stretch: 70%; line-height: 1.05; }
-@media (min-width: 960px) { .findings { margin-top: 0; } }
-
 /* AIMLP decision flow */
 .flow { background: var(--paper); padding: clamp(20px, 3vw, 32px); border: 1px solid var(--rule); }
 .flow__cap { color: var(--ink-2); margin-bottom: 20px; }
@@ -256,7 +266,9 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
 }
 .stamp span:first-child { font-size: 1.25rem; letter-spacing: .02em; }
 /* stamp: lands once when it scrolls into view */
+.stamp { transform-origin: left center; }
 .stamp.is-waiting { opacity: 0; transform: rotate(-4deg) scale(1.3); }
+.case { overflow-x: clip; } /* the stamp's pre-landing scale must never widen the page */
 .stamp.is-stamped { opacity: 1; transform: rotate(-4deg) scale(1); transition: transform 260ms cubic-bezier(.3, 1.5, .5, 1), opacity 120ms linear; }
 
 /* more work */
@@ -281,7 +293,6 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
 .uses__table th, .uses__table td { text-align: left; vertical-align: top; padding: 16px 24px 16px 0; border-top: 1px solid var(--rule); }
 .uses__table thead th { color: var(--ink-2); font-weight: 600; font-size: 1rem; border-top: 0; border-bottom: 2px solid var(--ink); }
 .uses__table tbody th { font-weight: 700; font-stretch: 85%; font-size: 1.25rem; width: 24%; }
-.uses__scroll:focus-visible { outline-offset: 6px; }
 @media (max-width: 719px) {
   .uses__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .uses__table tr { display: grid; gap: 6px; border-top: 1px solid var(--ink); padding-block: 16px; }
@@ -294,6 +305,7 @@ main > section:first-child { padding-top: clamp(32px, 6vw, 72px); }
 .rec__grid { display: grid; gap: 48px; }
 .rec__grid > div { border-top: 3px solid var(--ink); padding-top: 20px; display: grid; gap: 12px; align-content: start; }
 .rec__big { font-size: clamp(3rem, 2rem + 4vw, 5.5rem); font-weight: 800; font-stretch: 62%; line-height: .9; }
+.rec__grid > .rec__cp { border-top: 0; padding-top: 0; }
 .rec__certs h3 { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; }
 .rec__certs li { padding-block: 6px; border-bottom: 1px dashed var(--rule); }
 @media (min-width: 960px) { .rec__grid { grid-template-columns: 1fr 1fr 1.2fr; } }

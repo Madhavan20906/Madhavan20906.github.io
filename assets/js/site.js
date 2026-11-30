@@ -22,6 +22,10 @@
     }
   }, { rootMargin: '0px 0px -15% 0px' });
 
-  receipts.forEach((r) => io.observe(r));
+  receipts.forEach((r) => {
+    // the hero receipt is the first thing on the page: print it on load rather than waiting for the observer
+    if (r.classList.contains('receipt--hero')) requestAnimationFrame(() => requestAnimationFrame(() => { r.classList.replace('is-waiting', 'is-printed'); }));
+    else io.observe(r);
+  });
   stamps.forEach((s) => io.observe(s));
 })();

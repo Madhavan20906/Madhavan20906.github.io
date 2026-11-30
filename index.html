@@ -48,7 +48,7 @@
     <p class="hero__thesis">I build AI systems that can show their work: agents that cannot approve what policy forbids, models that notice when they drift, and routers that measure before they guess.</p>
     <p class="hero__meta">AI engineer working on multi-agent systems, RAG and MLOps. Third-year Computer Science and Engineering at Chennai Institute of Technology, with two internships behind me.</p>
     <div class="hero__actions">
-      <a class="btn btn--solid" href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener" download>Download resume <span class="btn__note">PDF, 96 KB</span><span class="sr"> (opens in new tab)</span></a>
+      <a class="btn btn--solid" href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener" download>Download resume <span class="btn__note" aria-hidden="true">PDF, 96 KB</span><span class="sr"> (PDF, opens in new tab)</span></a>
       <a class="btn" href="mailto:madhavan20906@gmail.com">Email me</a>
     </div>
   </div>
@@ -87,6 +87,9 @@
     </header>
     <div class="case__media">
       <picture>
+        <!-- phones get a crop of the agent cards so the contracts stay legible -->
+        <source media="(max-width: 600px)" type="image/avif" srcset="/assets/img/sm-agents-crop-800.avif" width="800" height="543">
+        <source media="(max-width: 600px)" type="image/webp" srcset="/assets/img/sm-agents-crop-800.webp" width="800" height="543">
         <source type="image/avif" srcset="/assets/img/sm-agents-800.avif 800w, /assets/img/sm-agents-1400.avif 1400w" sizes="(min-width: 960px) 62vw, 100vw">
         <img src="/assets/img/sm-agents-800.webp" srcset="/assets/img/sm-agents-800.webp 800w, /assets/img/sm-agents-1400.webp 1400w" sizes="(min-width: 960px) 62vw, 100vw" width="1400" height="665" loading="lazy" decoding="async" alt="SentinelMesh agent registry headed 'Know what is allowed', listing three scoped agents, Compliance Monitor, Data Access and Reporting, with the tools each one may use.">
       </picture>
@@ -135,16 +138,22 @@
           <tr><th scope="row">Cloud only</th><td>0%</td><td>97.8%</td></tr>
         </tbody>
       </table>
-      <ul class="findings">
-        <li><b>33%</b> of English to Tamil or Hindi translations passed on-device, while classify, extract, rewrite and summarise all passed. A length rule would never have caught that.</li>
-        <li><b>108 &rarr; 2</b> leaks across 263 adversarial attempts to smuggle Indian personal identifiers past the privacy guard.</li>
-      </ul>
+      <figure class="receipt case__receipt" data-print>
+        <figcaption class="receipt__head"><strong>Measured</strong><span>Tandem</span></figcaption>
+        <ol class="receipt__lines">
+          <li><span>Tasks measured, across 8 task types</span><b>285</b></li>
+          <li><span>Routing rule threshold, Wilson lower bound</span><b>95%</b></li>
+          <li><span>On-device translation pass rate, English to Tamil or Hindi</span><b>33%</b></li>
+          <li><span>Identifier leaks, 263 adversarial attempts</span><b>108 &rarr; 2</b></li>
+        </ol>
+        <p class="receipt__foot">Classify, extract, rewrite and summarise all passed on-device. A length rule would never have caught the translation gap.</p>
+      </figure>
     </div>
-    <dl class="case__story">
+    <dl class="case__story case__story--two">
       <div><dt>Problem</dt><dd>Hybrid AI apps hard-code a rule like "short tasks on-device, long ones to the cloud" and never check it.</dd></div>
       <div><dt>What I built</dt><dd>A probe that races Gemini Nano in Chrome against a cloud Gemini model on your own tasks. A policy compiler turns the results into routing rules using Wilson 95% lower bounds. A router SDK applies them at runtime with a privacy guard and SHA-256-chained receipts, and Remote Config ships new policies without a redeploy.</dd></div>
-      <div><dt>Why it matters</dt><dd>It replaced a guess with a measurement and reported the negative results too: on this hardware the on-device model is accurate but too slow for interactive use.</dd></div>
     </dl>
+    <p class="case__pull">It replaced a guess with a measurement, and reported the negative result too: on this laptop the on-device model is accurate but too slow for interactive use.</p>
     <footer class="case__foot">
       <p class="case__stack">TypeScript, Firebase AI Logic, Gemini Nano, Firebase Remote Config</p>
       <ul class="case__links">
@@ -181,17 +190,17 @@
     <figure class="receipt case__receipt" data-print>
       <figcaption class="receipt__head"><strong>Validated</strong><span>AIMLP</span></figcaption>
       <ol class="receipt__lines">
-        <li><span>Dataset shapes tested</span><b>3</b></li>
-        <li><span>MLflow runs read back independently</span><b>12</b></li>
+        <li><span>Bug caught: 45% of features drifting still scored</span><b>"Good"</b></li>
         <li><span>Registry rollback, checked in raw psql</span><b>Confirmed</b></li>
-        <li><span>Bug fixed: 45% of features drifting still scored</span><b>"Good"</b></li>
+        <li><span>MLflow runs read back independently</span><b>12</b></li>
+        <li><span>Dataset shapes tested</span><b>3</b></li>
       </ol>
     </figure>
-    <dl class="case__story">
+    <dl class="case__story case__story--two">
       <div><dt>Problem</dt><dd>Models decay quietly in production, and most teams find out after the numbers already hurt.</dd></div>
       <div><dt>What I built</dt><dd>Upload any CSV and AIMLP ranks 12 algorithms on it, including XGBoost, LightGBM and CatBoost. In production mode it runs the loop above, with a PostgreSQL model registry and MLflow tracking. I tested it end to end in the browser.</dd></div>
-      <div><dt>Why it matters</dt><dd>It doesn't just tell you which model is best. It switches only when the gain is real and always says why.</dd></div>
     </dl>
+    <p class="case__pull">It doesn't just tell you which model is best. It switches only when a candidate clears the threshold, and always says why.</p>
     <footer class="case__foot">
       <p class="case__stack">Python, FastAPI, React, PostgreSQL, MLflow, scikit-learn, XGBoost, LightGBM, CatBoost</p>
       <ul class="case__links">
@@ -216,11 +225,6 @@
         <img src="/assets/img/gg-trace-800.webp" srcset="/assets/img/gg-trace-800.webp 800w, /assets/img/gg-trace-1024.webp 1024w" sizes="(min-width: 960px) 34vw, 70vw" width="1024" height="1024" loading="lazy" decoding="async" alt="Evidence audit for one DOI: Crossref metadata verified, Retraction Watch match confirmed, Semantic Scholar citation graph traversed, and the Guardian safety policy quarantining the paper automatically.">
       </picture>
     </div>
-    <dl class="case__story">
-      <div><dt>Problem</dt><dd>A grant can cite a paper that rests on a retracted paper. Nobody checks that second hop by hand.</dd></div>
-      <div><dt>What I built</dt><dd>An autonomous agent on AWS Bedrock with the Strands SDK and 10 tools across four registries: Crossref, Retraction Watch, OpenAlex and PubMed. Direct retractions are quarantined and sealed with an HMAC-SHA256 provenance receipt. Second-order contamination goes to a human instead of a guess.</dd></div>
-      <div><dt>Why it matters</dt><dd>It acts on its own only where the evidence is certain, and hands the judgement calls to people.</dd></div>
-    </dl>
     <figure class="receipt case__receipt" data-print>
       <figcaption class="receipt__head"><strong>Measured</strong><span>Grant Guardian</span></figcaption>
       <ol class="receipt__lines">
@@ -230,6 +234,11 @@
       </ol>
       <p class="receipt__foot">Speed-up benchmarked under simulated registry latency.</p>
     </figure>
+    <dl class="case__story">
+      <div><dt>Problem</dt><dd>A grant can cite a paper that rests on a retracted paper. Nobody checks that second hop by hand.</dd></div>
+      <div><dt>What I built</dt><dd>An autonomous agent on AWS Bedrock with the Strands SDK and 10 tools across four registries: Crossref, Retraction Watch, OpenAlex and PubMed. Direct retractions are quarantined and sealed with an HMAC-SHA256 provenance receipt. Second-order contamination goes to a human instead of a guess.</dd></div>
+      <div><dt>Why it matters</dt><dd>It acts on its own only where the evidence is certain, and hands the judgement calls to people.</dd></div>
+    </dl>
     <footer class="case__foot">
       <p class="case__stack">TypeScript, Python (Strands), PostgreSQL, AWS Bedrock, React</p>
       <ul class="case__links">
@@ -256,11 +265,11 @@
       </ol>
       <p class="receipt__foot">Every point of risk is a line someone can check.</p>
     </figure>
-    <dl class="case__story">
+    <dl class="case__story case__story--two">
       <div><dt>Problem</dt><dd>Lab grab samples take 48 to 72 hours. By the time results arrive, the contamination has already moved downstream.</dd></div>
       <div><dt>What I built</dt><dd>A platform that fuses USGS water-quality telemetry, Open-Meteo rainfall and citizen reports. Rolling 24-hour z-scores flag warnings at 2.0&sigma; and critical anomalies at 2.5&sigma;. Risk is an additive evidence ledger, and every alert passes human review before dispatch by Telegram, SMS or email, or export as HL7 FHIR R4.</dd></div>
-      <div><dt>Why it matters</dt><dd>In a back-test on a 48-hour storm-runoff event at USGS station 01646500 on the Potomac, it raised the alarm 4.5 hours before peak contamination.</dd></div>
     </dl>
+    <p class="case__pull">In a back-test on a 48-hour storm-runoff event at USGS station 01646500 on the Potomac, it raised the alarm 4.5 hours before peak contamination.</p>
     <footer class="case__foot">
       <p class="case__stack">TypeScript, Leaflet, Gemini, USGS NWIS, Open-Meteo, HL7 FHIR R4</p>
       <ul class="case__links">
@@ -326,7 +335,6 @@
     <h2 id="uses-title">What I use, and where</h2>
     <p>Skills are listed by the systems they shipped in.</p>
   </header>
-  <div class="uses__scroll" role="region" aria-labelledby="uses-title" tabindex="0">
   <table class="uses__table">
     <thead><tr><th scope="col">Area</th><th scope="col">Tools</th><th scope="col">Shipped in</th></tr></thead>
     <tbody>
@@ -340,7 +348,6 @@
       <tr><th scope="row">Cloud</th><td>GCP Cloud Run, Firestore, Firebase, AWS Bedrock, Docker, Kubernetes manifests</td><td><a href="#sentinelmesh">SentinelMesh</a>, <a href="#tandem">Tandem</a>, <a href="#grant-guardian">Grant Guardian</a>, Enterprise AI OS Copilot</td></tr>
     </tbody>
   </table>
-  </div>
 </section>
 
 <section id="recognition" class="recognition" aria-labelledby="rec-title">
@@ -353,8 +360,17 @@
       <p>OneAquaHealth IEEE Global Hackathon 2026, with a $250 prize, for <a href="#aquasentinel">AquaSentinel</a>. <a href="https://oneaquahealth-ieee-hackathon.devpost.com/project-gallery" target="_blank" rel="noopener">See the winners list<span class="sr"> (opens in new tab)</span></a>.</p>
     </div>
     <div class="rec__cp">
-      <p class="rec__big">1914</p>
-      <p>Peak LeetCode contest rating, Knight badge, 900+ problems solved. Plus 2,500+ on CodeChef, 500+ on SkillRack and 200+ on HackerRank. <a href="https://leetcode.com/Madhavan2006" target="_blank" rel="noopener">LeetCode profile<span class="sr"> (opens in new tab)</span></a></p>
+      <figure class="receipt" data-print>
+        <figcaption class="receipt__head"><strong>Problems solved</strong><span>Competitive programming</span></figcaption>
+        <ol class="receipt__lines">
+          <li><span>LeetCode contest rating, Knight</span><b>1914</b></li>
+          <li><span>LeetCode</span><b>900+</b></li>
+          <li><span>CodeChef</span><b>2,500+</b></li>
+          <li><span>SkillRack</span><b>500+</b></li>
+          <li><span>HackerRank</span><b>200+</b></li>
+        </ol>
+        <p class="receipt__foot"><a href="https://leetcode.com/Madhavan2006" target="_blank" rel="noopener">LeetCode profile<span class="sr"> (opens in new tab)</span></a></p>
+      </figure>
     </div>
     <div class="rec__certs">
       <h3>Certifications</h3>
@@ -385,7 +401,7 @@
 </main>
 
 <footer class="foot">
-  <p>&copy; 2026 Madhavan P. Hand-built in HTML and CSS, with a little JavaScript for the receipts.</p>
+  <p>&copy; 2026 Madhavan P. <a href="https://github.com/Madhavan20906/Madhavan20906.github.io" target="_blank" rel="noopener">Source for this site<span class="sr"> (opens in new tab)</span></a></p>
 </footer>
 </body>
 </html>
