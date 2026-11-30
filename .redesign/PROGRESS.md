@@ -48,3 +48,16 @@ Applied: mobile hero order (receipt in first screen), hero prints on load, Tande
 Declined: recolouring Grant Guardian screenshots (misrepresents real UI); cutting index/certifications (brief wants an index; user's resume facts); new AIMLP outcome numbers (none in sources). Remaining sub-8 items (project impact 7, generic 7) trace to these declines; reviewer accepted all three.
 Re-verified after refine: axe 0 violations (1440, 390), overflow 0 at all 6 widths, 63 tab stops all outlined, reduced motion OK, console clean, check.mjs PASS (32 links), Lighthouse mobile 99/100/100/100 twice (LCP 2.0–2.1 s, CLS 0), desktop 100/100/100/100.
 Shipped weight (gzip): index.html 9.2 KB, site.css 4.8 KB, site.js 0.7 KB, fonts 113 KB.
+
+## v2 "Proving Ground" (2026-11-30, branch `interactive`)
+User: current site "isn't that enriched"; rebuild from the resume only, far more interactive than geekedmadhav.vercel.app, no copying. User will finish any resume claims that aren't yet done within a month (site not shown to recruiters before then).
+Concept: every project ships an instrument that runs the project's real rule or published demo data:
+- Hero: SentinelMesh access policy ported line for line from governance.ts (grant table, injection regex, social-engineering regex, Policy Twin), plus a 1,000-attempt storm.
+- Grant Guardian: 7-step investigation replay from lib/db/src/seed.ts (STAP retraction real; second-order paper is demo data, labelled).
+- ProofPilot: sensitivity analysis with the repo's options, scores, weights and presets; flip at 40.6% (matches resume "41%").
+- Enterprise Copilot: RRF with k = 60 from qdrant.py (toy corpus, labelled).
+- AIMLP: drift lab with the repo's KS thresholds, severity cut-offs, health weights and the High-drift cap (the 45% bug, toggleable).
+- Voice assistant: online/offline routing illustration (labelled).
+Removed (not on resume): Tandem and other non-resume projects; AquaSentinel kept only as the award.
+Verified: logic self-test (_scripts/logic.test.mjs), check.mjs PASS (18 links, sequential), axe 0 violations at 390/1440, overflow 0 at 360–1920, console clean through a full interaction sweep, keyboard complete to footer with visible focus, reduced motion (no pending steps, instant scroll), Lighthouse desktop 100/100/100/100, mobile perf 74–99 across runs (host noise; LCP 2.1–2.3 s, CLS ≤ 0.041), A11y/BP/SEO 100. JS 5.2 KB gzip initial, 13.2 KB total.
+Fixes found in testing: KS p-value near D=0, ProofPilot row overlap (now FLIP with DOM reorder), instruments skipped by fast scroll (scroll-position start), mobile long tasks (content-visibility), font-swap CLS (Archivo font-display: block), demos decoupled from main.js exports (stale-cache mismatch).

@@ -24,7 +24,8 @@ for (const page of pages) {
 }
 
 if (!offline) {
-  await Promise.all([...external].map(async (u) => {
+  // one at a time: GitHub answers bursts of parallel requests with 503
+  for (const u of external) {
     try {
       const res = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (link check)' }, signal: AbortSignal.timeout(60000) });
       // LinkedIn (999) and LeetCode (403) block automated clients even for valid profiles: reported, not failed.
@@ -33,7 +34,7 @@ if (!offline) {
       else if (!res.ok) fails.push(`${res.status} ${u}`);
       else console.log(`ok   ${res.status} ${u}`);
     } catch (e) { fails.push(`ERR ${u} (${e.name})`); }
-  }));
+  }
 }
 
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
